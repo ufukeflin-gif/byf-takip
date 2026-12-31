@@ -103,7 +103,7 @@ def gelecek_plan():
         return "\n".join(satirlar)
     except Exception as e:
         return f"Gelecek planı alınamadı ({e})"
-mesaj = "📊 10 GÜNLÜK ANALİST RAPORU\n\n"
+mesaj = "📊 20 GÜNLÜK ANALİST RAPORU\n\n"
 mesaj += f"🇺🇸 Fed faizi (DFF): %{faiz} ({tarih})\n" if faiz else "🇺🇸 Fed faizi: alınamadı\n"
 mesaj += f"🇨🇳 Çin PMI: {pmi} (önceki {onceki}) {'genişleme 🟢' if pmi >= 50 else 'daralma 🔴'}\n\n"
 mesaj += analiz_tv("GMSTR", "BIST:GMSTR") + "\n\n"
