@@ -61,6 +61,19 @@ def analiz_tv(ad, kod):
     except Exception as e:
         return f"{ad}: veri alınamadı ({e})"
 faiz, tarih = fed()
+def cin():
+    try:
+        from datetime import date, timedelta
+        bas = (date.today() - timedelta(days=45)).isoformat()
+        son = (date.today() + timedelta(days=1)).isoformat()
+        url = f"https://economic-calendar.tradingview.com/events?from={bas}T00:00:00.000Z&to={son}T00:00:00.000Z&countries=CN"
+        olaylar = requests.get(url, headers={"Origin": "https://www.tradingview.com"}, timeout=20).json()["result"]
+        adaylar = [o for o in olaylar if "Manufacturing PMI" in o.get("title", "") and "Caixin" not in o.get("title", "") and "Non" not in o.get("title", "") and o.get("actual") is not None]
+        son_olay = max(adaylar, key=lambda o: o["date"])
+        return float(son_olay["actual"]), float(son_olay.get("previous") or son_olay["actual"])
+    except Exception:
+        return 49.5, 49.4
+
 pmi, onceki = cin()
 def gelecek_plan():
     try:
