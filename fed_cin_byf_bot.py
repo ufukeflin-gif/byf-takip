@@ -48,7 +48,18 @@ def analiz(ad, kod):
         return f"{ad}: {fiyat:.2f}\nEMA10: {ema10:.2f} | RSI: {rsi:.0f} | 10G: %{deg10:.1f}\nSonuç: {sonuc} (puan {puan})"
     except Exception as e:
         return f"{ad}: veri alınamadı ({e})"
-
+def analiz_tv(ad, kod):
+    try:
+        r = requests.post("https://scanner.tradingview.com/turkey/scan", json={"symbols": {"tickers": [kod], "query": {"types": []}}, "columns": ["close", "EMA10", "RSI", "Mom", "Perf.W"]}, headers={"User-Agent": "Mozilla/5.0", "Origin": "https://www.tradingview.com", "Referer": "https://www.tradingview.com/"}, timeout=20)
+        print("TV cevap:", r.status_code, r.text[:200])
+        fiyat, ema10, rsi, mom, perfw = r.json()["data"][0]["d"]
+        fiyat, ema10, rsi = float(fiyat), float(ema10), float(rsi)
+        deg10 = float(mom) / (fiyat - float(mom)) * 100 if mom is not None else float(perfw)
+        puan = (1 if fiyat > ema10 else -1) + (1 if deg10 > 0 else -1) + (1 if 50 < rsi < 70 else (-1 if rsi >= 70 else 0))
+        sonuc = "AL 🟢" if puan >= 2 else ("SAT 🔴" if puan <= -2 else "BEKLE 🟡")
+        return f"{ad}: {fiyat:.2f}\nEMA10: {ema10:.2f} | RSI: {rsi:.0f} | 10G: %{deg10:.1f}\nSonuç: {sonuc} (puan {puan})"
+    except Exception as e:
+        return f"{ad}: veri alınamadı ({e})"
 faiz, tarih = fed()
 pmi, onceki = cin()
 
