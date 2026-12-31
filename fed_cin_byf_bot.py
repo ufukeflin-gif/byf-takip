@@ -104,6 +104,28 @@ def gelecek_plan():
     except Exception as e:
         return f"Gelecek planı alınamadı ({e})"
 mesaj = "📊 20 GÜNLÜK ANALİST RAPORU\n\n"
+def bugun_plan():
+    try:
+        r = requests.post("https://scanner.tradingview.com/turkey/scan", json={"symbols": {"tickers": ["BIST:GMSTR", "BIST:GLDTR"], "query": {"types": []}}, "columns": ["close", "EMA10", "RSI"]}, headers={"User-Agent": "Mozilla/5.0", "Origin": "https://www.tradingview.com", "Referer": "https://www.tradingview.com/"}, timeout=20)
+        veri = {x["s"]: x["d"] for x in r.json()["data"]}
+        h = yf.Ticker("USDTRY=X").history(period="3mo")["Close"].dropna()
+        fark = h.diff()
+        kazanc = fark.clip(lower=0).rolling(14).mean().iloc[-1]
+        kayip = (-fark.clip(upper=0)).rolling(14).mean().iloc[-1]
+        usd_rsi = 100 - 100 / (1 + kazanc / kayip)
+        def aksiyon(ad, fiyat, ema, rsi):
+            fiyat, ema, rsi = float(fiyat), float(ema), float(rsi)
+            if fiyat > ema and rsi >= 70:
+                return f"{ad}: {ema:.2f} üstünde ama şişmiş (RSI {rsi:.0f}), yeni alımda acele etme."
+            if fiyat > ema:
+                return f"{ad}: {ema:.2f} üstünde kaldıkça olumlu, altına sarkarsa bekle."
+            if rsi < 40:
+                return f"{ad}: {ema:.2f} altında zayıf, üstüne çıkmadan alım yapma."
+            return f"{ad}: {ema:.2f} üstüne çıkarsa toparlanma başlar, çıkmadan bekle."
+        satirlar = ["📍 BUGÜN NE YAPMALI", aksiyon("GMSTR", *veri["BIST:GMSTR"]), aksiyon("GLDTR", *veri["BIST:GLDTR"]), aksiyon("USDTR", h.iloc[-1], h.ewm(span=10).mean().iloc[-1], usd_rsi)]
+        return "\n".join(satirlar)
+    except Exception as e:
+        return f"Bugün planı alınamadı ({e})"
 mesaj += f"🇺🇸 Fed faizi (DFF): %{faiz} ({tarih})\n" if faiz else "🇺🇸 Fed faizi: alınamadı\n"
 mesaj += f"🇨🇳 Çin PMI: {pmi} (önceki {onceki}) {'genişleme 🟢' if pmi >= 50 else 'daralma 🔴'}\n\n"
 mesaj += analiz_tv("GMSTR", "BIST:GMSTR") + "\n\n"
