@@ -11,6 +11,7 @@ def telegram(mesaj):
     print("Telegram cevap:", r.status_code, r.text)
 def fed():
     try:
+        r=requests.get("https://markets.newyorkfed.org/api/rates/unsecured/effr/last/5.json",timeout=15).json()["refRates"][0];return float(r["percentRate"]),r["effectiveDate"]
         r = requests.get("https://api.stlouisfed.org/fred/series/observations",
             params={"series_id":"DFF","api_key":FRED,"file_type":"json",
                     "sort_order":"desc","limit":5}, timeout=30).json()
