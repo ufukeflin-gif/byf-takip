@@ -6,9 +6,9 @@ CHAT = os.environ["TELEGRAM_CHAT_ID"]
 FRED = os.environ.get("FRED_API_KEY", "")
 
 def telegram(mesaj):
-    requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+    r = requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
                   data={"chat_id": CHAT, "text": mesaj}, timeout=30)
-
+    print("Telegram cevap:", r.status_code, r.text)
 def fed():
     try:
         r = requests.get("https://api.stlouisfed.org/fred/series/observations",
