@@ -131,6 +131,7 @@ mesaj += f"🇨🇳 Çin PMI: {pmi} (önceki {onceki}) {'genişleme 🟢' if pmi
 mesaj += analiz_tv("GMSTR", "BIST:GMSTR") + "\n\n"
 mesaj += analiz_tv("GLDTR", "BIST:GLDTR") + "\n\n"
 mesaj += analiz("USDTR", "USDTRY=X")
+mesaj += "\n\n" + bugun_plan()
 mesaj += "\n\n" + gelecek_plan()
 mesaj += "\n\n⚠️ Yatırım tavsiyesi değildir."
 
