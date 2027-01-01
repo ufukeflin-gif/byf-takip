@@ -1,6 +1,6 @@
-# google_ads_elektrik_bot.py
+## google_ads_elektrik_bot.py
 # Elektrik ariza - Google Ads takip programi
-# Ilk surum: TEST modu (para harcamaz)
+# Ilk surum: BASLADI modu (para harcamaz)
 
 import os
 import requests
@@ -89,7 +89,7 @@ def rapor_olustur():
         satirlar.append(f"- {k['kelime']}")
     satirlar.append("")
     satirlar.append("Kural: 100 TL harcayip 0 arama getiren kelime kapanir.")
-    satirlar.append("Durum: TEST modu, henuz para harcanmiyor.")
+    satirlar.append(BASLADI Durum: # modu, henuz para harcanmiyor.")
     return "\n".join(satirlar)
 
 if __name__ == "__main__":
